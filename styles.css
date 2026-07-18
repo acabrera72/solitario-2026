@@ -1,0 +1,267 @@
+:root {
+    --bg-color: #1a1a2e;
+    --col-bg: rgba(255, 255, 255, 0.05);
+    --text-color: #ffffff;
+    --accent-color: #0f3460;
+    
+    /* Colores de cartas según referencia */
+    --card-2: #c4c4c4; /* Gris */
+    --card-4: #fbee21; /* Amarillo */
+    --card-8: #f77f24; /* Naranja */
+    --card-16: #ed1c24; /* Rojo */
+    --card-32: #b5e61d; /* Verde claro */
+    --card-64: #22b14c; /* Verde oscuro */
+    --card-128: #00a2e8; /* Azul claro */
+    --card-256: #3f48cc; /* Azul oscuro */
+    --card-512: #a349a4; /* Morado */
+    --card-1024: #ffaec9; /* Rosa */
+    --card-2048: #ffc90e; /* Dorado */
+
+    --card-width: 80px;
+    --card-height: 120px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: radial-gradient(circle at center, #16213e 0%, #1a1a2e 100%);
+}
+
+.game-container {
+    max-width: 600px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Header & Marcador */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo .highlight {
+    color: #e94560;
+}
+
+.scoreboard {
+    display: flex;
+    gap: 10px;
+}
+
+.score-box {
+    background: #0f3460;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-align: center;
+    min-width: 100px;
+}
+
+.score-label {
+    display: block;
+    font-size: 12px;
+    color: #a0a0a0;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.score-value {
+    display: block;
+    font-size: 20px;
+    font-weight: 900;
+    color: white;
+}
+
+.btn {
+    background: #e94560;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    background: #ff5e7e;
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Mazo */
+.deck-container {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.deck-label {
+    font-size: 14px;
+    color: #a0a0a0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.deck {
+    width: var(--card-width);
+    height: var(--card-height);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Tablero */
+.board {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    height: 480px; /* Suficiente para 8 cartas apiladas con overlap */
+}
+
+.column {
+    flex: 1;
+    background: var(--col-bg);
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    transition: background 0.3s ease;
+}
+
+.column:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Cartas */
+.card {
+    position: absolute;
+    width: 100%;
+    height: 100%; /* Toma la altura del contenedor en el deck, o se ajusta por JS en la columna */
+    border-radius: 8px;
+    display: flex;
+    /* justify-content: center; align-items: center; -> lo quitamos para poner número top-left */
+    padding: 8px 12px; /* Margen para el número */
+    font-size: 32px;
+    font-weight: 900;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    user-select: none;
+}
+
+.card.in-column {
+    width: calc(100% - 10px);
+    height: 100px;
+    left: 5px;
+}
+
+/* Modificador del texto en la carta para ponerlo top-left */
+.card-number {
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* Para que resalte en fondos claros (como amarillo) */
+}
+
+/* Valores de cartas */
+.val-2 { background-color: var(--card-2); }
+.val-4 { background-color: var(--card-4); }
+.val-8 { background-color: var(--card-8); }
+.val-16 { background-color: var(--card-16); }
+.val-32 { background-color: var(--card-32); }
+.val-64 { background-color: var(--card-64); }
+.val-128 { background-color: var(--card-128); }
+.val-256 { background-color: var(--card-256); }
+.val-512 { background-color: var(--card-512); }
+.val-1024 { background-color: var(--card-1024); }
+.val-2048 { background-color: var(--card-2048); box-shadow: 0 0 20px #ffc90e; }
+
+/* Animación de fusión */
+.merge-anim {
+    animation: pop 0.3s ease-out;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Modal Game Over */
+.modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: #1a1a2e;
+    padding: 40px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.modal-content h2 {
+    font-size: 32px;
+    color: #e94560;
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+#final-score {
+    font-weight: 900;
+    color: #ffc90e;
+}
